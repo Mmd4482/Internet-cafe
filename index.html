@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>کافی‌نت آنلاین | CafeNet Online</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--  DESKTOP HEADER / NAVIGATION  -->
+    <nav class="desktop-nav">
+        <div class="logo">
+            <i class="fas fa-network-wired"></i>
+            <span>کافی‌نت آنلاین</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link active" onclick="showSection('home')">
+                <i class="fas fa-home"></i>
+                <span>صفحه اصلی</span>
+            </a>
+            <a class="nav-link" onclick="showSection('order')">
+                <i class="fas fa-shopping-cart"></i>
+                <span>سفارش</span>
+            </a>
+            <a class="nav-link" onclick="showSection('register')">
+                <i class="fas fa-store"></i>
+                <span>ثبت کافی‌نت</span>
+            </a>
+            <a class="nav-link" onclick="showSection('admin')">
+                <i class="fas fa-user-cog"></i>
+                <span>مدیریت</span>
+            </a>
+            <a class="nav-link" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <span>سبد خرید</span>
+                <span id="cart-count-desktop" class="badge">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!--  MAIN SECTIONS  -->
+    <main>
+
+        <!-- Home Page -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>کافی‌نت آنلاین، خدمات کامپیوتری در دسترس شما</h1>
+                <p>پرینت، اسکن، کپی، فکس و خدمات اینترنتی را از نزدیک‌ترین کافی‌نت محل سفارش دهید</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('order')">
+                        <i class="fas fa-search"></i> پیدا کردن کافی‌نت
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('register')">
+                        <i class="fas fa-plus-circle"></i> ثبت کافی‌نت
+                    </button>
+                </div>
+            </div>
+            <div id="cafes-list" class="cafes-container">
+                <!-- Cafes will be loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Order / Search Page -->
+        <section id="order" class="section">
+            <h2 style="margin-bottom: 1.2rem; font-size: 1.3rem;">
+                <i class="fas fa-search-location"></i> جستجوی کافی‌نت
+            </h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label>موقعیت خود را وارد کنید:</label>
+                    <input type="text" id="location-search" placeholder="مثلاً: تهران، میدان انقلاب" onkeyup="searchCafes()">
+                </div>
+                <div class="form-group">
+                    <label>خدمات مورد نیاز:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="پرینت رنگی" checked> پرینت رنگی
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="پرینت سیاه‌وسفید"> پرینت سیاه‌وسفید
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="اسکن"> اسکن
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="کپی"> کپی
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="اینترنت"> اینترنت
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="فکس"> فکس
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="بازی آنلاین"> بازی آنلاین
+                        </label>
+                    </div>
+                </div>
+                <div id="search-results" class="cafes-container">
+                    <!-- Search results will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Cafe Page -->
+        <section id="register" class="section">
+            <h2 style="margin-bottom: 1.2rem; font-size: 1.3rem;">
+                <i class="fas fa-store-alt"></i> ثبت کافی‌نت جدید
+            </h2>
+            <div class="form-container">
+                <form id="cafe-form">
+                    <div class="form-group">
+                        <label>نام کافی‌نت:</label>
+                        <input type="text" id="cafe-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>آدرس دقیق:</label>
+                        <textarea id="cafe-address" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>شماره تماس:</label>
+                        <input type="tel" id="cafe-phone" required pattern="[0-9]{10,11}" placeholder="09123456789">
+                    </div>
+                    <div class="form-group">
+                        <label>ساعت کاری:</label>
+                        <input type="text" id="cafe-hours" placeholder="مثلاً: ۸ صبح تا ۱۰ شب" required>
+                    </div>
+                    <div class="form-group">
+                        <label>قیمت پایه خدمات (تومان):</label>
+                        <input type="number" id="cafe-price" value="5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>خدمات ارائه شده:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="پرینت رنگی" checked> پرینت رنگی
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="پرینت سیاه‌وسفید" checked> پرینت سیاه‌وسفید
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="اسکن"> اسکن
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="کپی"> کپی
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="فکس"> فکس
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="اینترنت"> اینترنت
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="services" value="بازی آنلاین"> بازی آنلاین
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-check-circle"></i> ثبت کافی‌نت
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Panel Page -->
+        <section id="admin" class="section">
+            <h2 style="margin-bottom: 1.2rem; font-size: 1.3rem;">
+                <i class="fas fa-tachometer-alt"></i> پنل مدیریت کافی‌نت
+            </h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label>شناسه کافی‌نت خود را وارد کنید:</label>
+                    <input type="text" id="admin-cafe-id" placeholder="شناسه کافی‌نت">
+                    <button class="btn btn-primary" onclick="loadCafeOrders()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-sync"></i> بارگذاری سفارشات
+                    </button>
+                </div>
+                <div id="admin-orders" class="orders-list">
+                    <!-- Cafe orders will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!--  CART SIDEBAR (Slide-in)  -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-basket"></i> سبد خرید شما</h3>
+            <button class="btn btn-secondary" onclick="toggleCart()" style="padding: 0.5rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-total">
+            مجموع: <span id="cart-total-price">0</span> تومان
+        </div>
+        <button class="btn btn-primary" onclick="checkout()" style="width: 100%; margin-top: 1rem;">
+            <i class="fas fa-paper-plane"></i> ثبت سفارش نهایی
+        </button>
+    </div>
+
+    <!--  SERVICE SELECTION MODAL (Mobile)  -->
+    <div id="service-modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">انتخاب خدمات</h3>
+                <button onclick="closeModal()" style="background: none; border: none; font-size: 1.2rem; color: var(--gray);">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-services" class="modal-services">
+                <!-- Services will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!--  MOBILE BOTTOM NAVIGATION  -->
+    <div class="mobile-bottom-nav">
+        <a class="mobile-nav-item active" onclick="showSection('home')">
+            <i class="fas fa-home"></i>
+            <span>خانه</span>
+        </a>
+        <a class="mobile-nav-item" onclick="showSection('order')">
+            <i class="fas fa-search"></i>
+            <span>جستجو</span>
+        </a>
+        <a class="mobile-nav-item" onclick="showSection('register')">
+            <i class="fas fa-store"></i>
+            <span>ثبت</span>
+        </a>
+        <a class="mobile-nav-item" onclick="showSection('admin')">
+            <i class="fas fa-cog"></i>
+            <span>مدیریت</span>
+        </a>
+        <a class="mobile-nav-item" onclick="toggleCart()">
+            <i class="fas fa-shopping-basket"></i>
+            <span>سبد</span>
+            <span id="cart-count-mobile" class="badge">0</span>
+        </a>
+    </div>
+
+    <!--  NOTIFICATION TOAST  -->
+    <div id="notification" class="notification"></div>
+
+    <!--  FOOTER  -->
+    <footer>
+        <p>کافی‌نت آنلاین - ارتباط مستقیم بین کاربران و کافی‌نت‌ها</p>
+        <p style="margin-top: 0.8rem; opacity: 0.8; font-size: 0.8rem;">
+            این پروژه نمونه با HTML, CSS, JavaScript ساخته شده است
+        </p>
+    </footer>
+
+    <!--  JAVASCRIPT FILE  -->
+    <script src="script.js"></script>
+
+</body>
+</html>
